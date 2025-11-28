@@ -67,3 +67,8 @@ Thumbs.db
 # Uploads and user data
 uploads/
 user_data/
+
+# Docker
+.env
+docker-compose.override.yml
+

@@ -31,18 +31,50 @@ AthenaAI is an intelligent study companion designed to help you master your read
 
 ## 🚀 Getting Started
 
+### 🐳 Quick Start with Docker (Recommended)
+
+The easiest way to run Athena AI is with Docker:
+
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/BahaRiahi3/AthenaAI.git
+   cd AthenaAI
+   ```
+
+2. **Set up environment**
+   ```bash
+   cp .env.example .env
+   # Edit .env and add your OPENAI_API_KEY and other credentials
+   ```
+
+3. **Start with Docker**
+   ```bash
+   docker-compose up -d
+   ```
+
+4. **Access the app**
+   - Frontend: http://localhost:3000
+   - Backend API: http://localhost:8000/docs
+
+📖 See [DOCKER.md](DOCKER.md) for detailed Docker documentation.
+
+---
+
+### 🔧 Manual Setup (Alternative)
+
 ### Prerequisites
 
 1.  **Node.js**: v18 or higher
 2.  **Python**: v3.10 or higher
-3.  **Ollama**: Installed and running ([Download Ollama](https://ollama.com/))
+3.  **PostgreSQL**: v15 or higher
+4.  **Ollama**: Installed and running ([Download Ollama](https://ollama.com/))
     - Pull the model: `ollama pull gemma:7b`
 
 ### Installation
 
 1.  **Clone the repository**
     ```bash
-    git clone https://github.com/yourusername/AthenaAI.git
+    git clone https://github.com/BahaRiahi3/AthenaAI.git
     cd AthenaAI
     ```
 

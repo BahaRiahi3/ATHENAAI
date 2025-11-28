@@ -1,0 +1,65 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  db:
+    image: postgres:15-alpine
+    container_name: athena-db
+    environment:
+      POSTGRES_DB: athena_db
+      POSTGRES_USER: athena_user
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-changeme123}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U athena_user -d athena_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - athena-network
+
+  # FastAPI Backend
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: athena-backend
+    environment:
+      DATABASE_URL: postgresql://athena_user:${DB_PASSWORD:-changeme123}@db:5432/athena_db
+      SECRET_KEY: ${SECRET_KEY:-your-secret-key-change-in-production}
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+    volumes:
+      - ./backend:/app
+      - ./vectDB:/app/vectDB
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - athena-network
+    restart: unless-stopped
+
+  # React Frontend
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: athena-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    networks:
+      - athena-network
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+
+networks:
+  athena-network:
+    driver: bridge
